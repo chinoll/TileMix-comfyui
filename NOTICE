@@ -1,0 +1,21 @@
+ComfyUI-TileMix
+Copyright 2026 chinoll
+
+This product implements bidirectional (non-causal) tile-centric mixed-precision
+attention. The tile-centric mixed-precision method — routing hardware-aligned
+score tiles to FP16 or INT8 paths inside one fused online-softmax attention
+kernel — and the routing pattern names originate with TileMix:
+
+    TileMix: Tile-Centric Mixed-Precision Attention for LLM Inference
+    Acceleration.  Hanzhi Zhang, Qiao Zhang, Qinglei Cao, Heng Fan, Yan Huang,
+    Kewei Sha, Yunhe Feng.
+    https://github.com/HanzhiZhang-Ulrica/TileMix
+
+The Triton kernel, the bidirectional run-pair routing, the GQA-in-kernel and
+BF16 handling, the K-smoothing INT8 quantisation, and the Krea 2 / ComfyUI
+integration in this repository are original work and are not copied from the
+upstream TileMix repository (whose released code targets causal LLM decoding).
+
+The ComfyUI node structure and Krea 2 attention-block wiring follow the
+approach of ComfyUI-sol-attn (https://github.com/chinoll/ComfyUI-sol-attn),
+also Apache-2.0.

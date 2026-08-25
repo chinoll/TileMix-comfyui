@@ -1,0 +1,5 @@
+# The kernel is written in Triton and needs a CUDA-enabled PyTorch with Triton.
+# ComfyUI already ships both, so this is normally satisfied by your ComfyUI env.
+# Versions below are the lower bounds this node was developed against.
+torch>=2.4
+triton>=3.0

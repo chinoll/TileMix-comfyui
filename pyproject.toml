@@ -1,0 +1,18 @@
+[project]
+name = "tilemix-comfyui"
+version = "0.1.0"
+description = "Bidirectional tile-centric mixed-precision (FP16/INT8) attention for ComfyUI diffusion transformers, with a Krea 2 gated-MMDiT patch."
+license = { text = "Apache-2.0" }
+authors = [{ name = "chinoll" }]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["torch>=2.4", "triton>=3.0"]
+
+[project.urls]
+Repository = "https://github.com/chinoll/TileMix-comfyui"
+
+# ComfyUI Registry metadata (https://docs.comfy.org/registry/overview)
+[tool.comfy]
+PublisherId = "chinoll"
+DisplayName = "TileMix-comfyui"
+Icon = ""
