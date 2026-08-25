@@ -156,18 +156,6 @@ out = tilemix_bidirectional_attention(q, k, v, routing)         # [B, HQ, T, D]
 `make_bidirectional_tile_map(seq_len, block_m, block_n, pattern_type, percentage,
 exact_prefix=...)` builds maps for the general (non-Krea) case.
 
-## Tests and benchmarks
-
-```bash
-python tests/test_bidirectional.py                          # accuracy vs fp32 PyTorch SDPA
-python benchmarks/bench_bidirectional.py --json out.json     # sweep vs SDPA / SageAttention / Sol-Attn
-python benchmarks/krea2_comfyui_compare.py \
-    --server http://127.0.0.1:8188                           # end-to-end in a running ComfyUI
-```
-
-`bench_bidirectional.py` auto-detects optional baselines (`sageattention`,
-`sageattn3`, `sol_attn`) when they are importable and otherwise skips them.
-
 ## License
 
 Apache-2.0. See [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
